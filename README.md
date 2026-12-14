@@ -10,6 +10,8 @@ I propose that three separate reports from Subaru show the same small body orbit
 
 *Subaru Telescope / NAOJ, Hyper Suprime-Cam Subaru Strategic Program, Public Data Release 3 Wide. Analysis by Brandon Harvey. The gold circles mark predictions. The lower panels show a possible fifth date with only one usable exposure.*
 
+**Follow-up.** [Four extra measurements](extension/README.md) bring the total to 19 positions on four nights. On March 25 we can follow the dot for 96 minutes. March 22 remains tentative.
+
 ## Can we tell which picture came first?
 
 I compared the light at eight predicted positions in each of the eight images. There are **40,320 ways** to pair the pictures with those positions. The true time order gave the highest total. Seven of the eight pictures favored their own predicted position individually.

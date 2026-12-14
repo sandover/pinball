@@ -130,70 +130,75 @@ def march22(filename):
     )
 
 
-group = load(sys.argv[1], "16")
-times = Time([g[0] for g in group])
-dt = (times.mjd - times.mjd[0]) * 86400
-xy = group[0][2].all_world2pix(np.array(centers["march16"]), 0)
-speed = np.polyfit(dt, xy, 1)[0]
-with open(HERE / "measured.csv", "w") as f:
-    writer = csv.writer(f, lineterminator="\n")
-    writer.writerow(
-        [
-            "visit",
-            "utc",
-            "ra",
-            "dec",
-            "shift_east_arcsec",
-            "shift_north_arcsec",
-            "flux_mag25_units",
-            "edge_of_fit",
-        ]
-    )
-    for k, (t, v, w, img, sig, exp) in enumerate(group):
-        x, y = xy[k]
-        sl = np.s_[round(y) - 10 : round(y) + 11, round(x) - 10 : round(x) + 11]
-        yy, xx = np.mgrid[sl]
-        refs = [g[3][sl] for j, g in enumerate(group) if abs(dt[k] - dt[j]) > 1200]
-        data = img[sl] - np.nanmedian(refs, axis=0)
-        if not np.isfinite(data[8:13, 8:13]).all():
-            continue
-        ok = np.isfinite(data)
-        vec = (
-            np.c_[xx[ok] - x, yy[ok] - y][:, None, :]
-            - np.linspace(-0.45, 0.45, 10)[None, :, None] * exp * speed
-        )
-
-        def residual(q):
-            psf = np.exp(-np.sum((vec - q[:2]) ** 2, axis=2) / (2 * sig**2)).mean(1)
-            return psf / psf.sum() * q[2] + q[3] - data[ok]
-
-        fit = min(
-            [
-                least_squares(
-                    residual,
-                    [a, b, 1, 0],
-                    bounds=([-5, -5, 0, -20], [5, 5, 20, 20]),
-                    loss="soft_l1",
-                    f_scale=np.nanstd(data),
-                )
-                for a in (-3, 0, 3)
-                for b in (-3, 0, 3)
-            ],
-            key=lambda r: r.cost,
-        )
-        q = fit.x
-        pos = w.all_pix2world([xy[k] + q[:2]], 0)[0]
+def main():
+    group = load(sys.argv[1], "16")
+    times = Time([g[0] for g in group])
+    dt = (times.mjd - times.mjd[0]) * 86400
+    xy = group[0][2].all_world2pix(np.array(centers["march16"]), 0)
+    speed = np.polyfit(dt, xy, 1)[0]
+    with open(HERE / "measured.csv", "w") as f:
+        writer = csv.writer(f, lineterminator="\n")
         writer.writerow(
             [
-                v,
-                t.isot,
-                *pos,
-                *((pos - centers["march16"][k]) * 3600),
-                q[2],
-                abs(q[:2]).max() > 4.99,
+                "visit",
+                "utc",
+                "ra",
+                "dec",
+                "shift_east_arcsec",
+                "shift_north_arcsec",
+                "flux_mag25_units",
+                "edge_of_fit",
             ]
         )
+        for k, (t, v, w, img, sig, exp) in enumerate(group):
+            x, y = xy[k]
+            sl = np.s_[round(y) - 10 : round(y) + 11, round(x) - 10 : round(x) + 11]
+            yy, xx = np.mgrid[sl]
+            refs = [g[3][sl] for j, g in enumerate(group) if abs(dt[k] - dt[j]) > 1200]
+            data = img[sl] - np.nanmedian(refs, axis=0)
+            if not np.isfinite(data[8:13, 8:13]).all():
+                continue
+            ok = np.isfinite(data)
+            vec = (
+                np.c_[xx[ok] - x, yy[ok] - y][:, None, :]
+                - np.linspace(-0.45, 0.45, 10)[None, :, None] * exp * speed
+            )
+
+            def residual(q):
+                psf = np.exp(-np.sum((vec - q[:2]) ** 2, axis=2) / (2 * sig**2)).mean(1)
+                return psf / psf.sum() * q[2] + q[3] - data[ok]
+
+            fit = min(
+                [
+                    least_squares(
+                        residual,
+                        [a, b, 1, 0],
+                        bounds=([-5, -5, 0, -20], [5, 5, 20, 20]),
+                        loss="soft_l1",
+                        f_scale=np.nanstd(data),
+                    )
+                    for a in (-3, 0, 3)
+                    for b in (-3, 0, 3)
+                ],
+                key=lambda r: r.cost,
+            )
+            q = fit.x
+            pos = w.all_pix2world([xy[k] + q[:2]], 0)[0]
+            writer.writerow(
+                [
+                    v,
+                    t.isot,
+                    *pos,
+                    *((pos - centers["march16"][k]) * 3600),
+                    q[2],
+                    abs(q[:2]).max() > 4.99,
+                ]
+            )
 
 
-result = march22(sys.argv[1])
-(HERE / "check22.json").write_text(json.dumps(result, indent=2) + "\n")
+    result = march22(sys.argv[1])
+    (HERE / "check22.json").write_text(json.dumps(result, indent=2) + "\n")
+
+
+if __name__ == "__main__":
+    main()
