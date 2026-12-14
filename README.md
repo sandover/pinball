@@ -58,3 +58,9 @@ python orbit/fit.py
 ```
 
 To remeasure from the images, [request the Subaru cutouts](photometry/README.md#replay-from-the-images). Please report discrepancies or earlier identifications as GitHub issues, citing exposure IDs.
+
+## Credit and reuse
+
+Please [cite Brandon Harvey](CITATION.cff) for the proposed three-tracklet linkage and fourth-night recovery. Credit the original observers, reporting teams and data providers separately.
+
+© 2026 Brandon Harvey. I license my code under [MIT](LICENSE) and my original text, figures and tables under [CC BY 4.0](LICENSE-CC-BY-4.0.txt). When sharing that content, credit me, link to [this repository](https://github.com/sandover/pinball) and the [license](https://creativecommons.org/licenses/by/4.0/), and indicate any changes. Third-party images, catalog records and other source materials retain their own terms.
