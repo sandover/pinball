@@ -165,8 +165,8 @@ if __name__ == "__main__":
             if row == 0:
                 ax.set_title(
                     [
-                        "Mar 20",
-                        "Mar 22 · 25018",
+                        "20 Mar",
+                        "22 Mar · 25018",
                         "Minus 25018",
                         "Minus 25030",
                         "Minus 25046",
@@ -174,10 +174,10 @@ if __name__ == "__main__":
                 )
     save("contrast.csv", scores)
     fig.suptitle(
-        "Pinball  |  Can we separate the moving dot from a bright star?", fontsize=16
+        "Pinball  |  20 March 2015 positions beside a bright star", fontsize=16
     )
     fig.supxlabel(
-        "Cyan circles follow the four-night orbit. Gray indicates insufficient coverage for the stellar filter.",
+        "Cyan circles: four-night orbit prediction. Gray: insufficient coverage for star subtraction.",
         fontsize=10,
     )
     fig.savefig("contrast.png", dpi=135)

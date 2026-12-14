@@ -1,34 +1,34 @@
-# Has someone already tracked Pinball?
+# Search for an earlier linkage
 
-**Others reported the three original nights. I found no public match linking them under one identity.** One earlier survey deserves a direct comparison with its authors. A missing match in these tests cannot establish priority.
+I found no public record that links the three tracklets under one identity. One earlier survey of the same field (Chen et al.) merits a direct comparison with its authors. The absence of a match in these tests cannot establish priority.
 
-## Search by time and position · 14 December 2026
+## MPC lookups, 14 December 2026
 
-I checked all eight original observations again with the [Minor Planet Center](https://docs.minorplanetcenter.net/mpc-ops-docs/apis/wamo/). All eight still had isolated status and no designation, consistent with the [saved record](../status.json).
+I rechecked all eight original observations with the [MPC WAMO service](https://docs.minorplanetcenter.net/mpc-ops-docs/apis/wamo/). All eight still had status `I` and no designation, matching the [saved record](../status.json).
 
-I also asked the [near-duplicate service](https://docs.minorplanetcenter.net/mpc-ops-docs/apis/cnd/) for any label within 10 arcseconds and 60 seconds. I used Subaru's T09 and the earlier Maunakea code 568. The 25 inputs per code include eight original observations and 17 image measurements. Five image measurements revisit original exposures. The resulting 20 distinct exposures include the tentative March 22 image. The P labels in the query identify visits locally.
+I also queried the MPC [near-duplicate service](https://docs.minorplanetcenter.net/mpc-ops-docs/apis/cnd/) for any record within 10″ and 60 seconds, under both station T09 and the earlier Maunakea code 568. The 25 inputs per code comprise the eight original observations and 17 of my measurements, five of which remeasure original exposures, for 20 distinct exposures including the tentative 22 March image. The P labels in the query identify visits locally.
 
-The service returned **only the original eight records**. It recognized all five repeat measurements by their coordinates despite the changed labels. None of our seven March 16 centers, four additional March 18 and 25 centers or the March 22 spot had a match. [Full lookup](duplicates.json) · [Request generator](query.py)
+The service returned **only the eight original records**. It matched all five remeasured exposures by their coordinates despite the changed labels, and it found no match for my seven 16 March centroids, my four extra 18 and 25 March centroids or the 22 March source. [Full lookup](duplicates.json) · [Request generator](query.py)
 
-I also screened individual observations in a local 14 December MPC isolated-file snapshot, including single reports that would fail a multiple-observation filter. For March 2015 I used a moving window centered at (180.565 − 0.05d, −0.066 + 0.017d) degrees with half-widths 0.30° and 0.25°, where d counts days from MJD 57101.5. For 424 optical entries with station data, I compared 49 fitted paths from 12.25 to 24.25 au at the observation times and sites. The original eight lie within 0.27″ of a trial. The closest other entry misses by 29.93″. [Nearest 20 entries](singles.csv)
+I also screened individual observations in a local 14 December 2026 snapshot of the MPC isolated-observation file, including single reports that a multiple-observation filter would drop. For March 2015 I used a moving window centered at (180.565 − 0.05d, −0.066 + 0.017d) degrees with half-widths of 0.30° and 0.25°, where d counts days from MJD 57101.5. For the 424 optical entries with station data, I compared 49 fitted orbits from 12.25 to 24.25 au at each observation time and site. The original eight lie within 0.27″ of a trial, and the closest other entry misses by 29.93″. [Nearest 20 entries](singles.csv)
 
-## A search of the same field
+## Chen et al. survey of the same field
 
-[Chen et al., Tables 1 and 2](https://arxiv.org/pdf/1705.01722) cover the same March 2015 run. They list 92 candidates in the field around 180.2°, +0.1° and nine in another field. They selected candidates with estimated orbital semimajor axes above 20 au for visual review. That selection could miss Pinball. The paper gives no individual sky positions in Table 2.
+[Chen et al., Tables 1 and 2](https://arxiv.org/pdf/1705.01722) cover the same March 2015 run. They list 92 candidates in a field around (180.2°, +0.1°) and nine in another field. They selected candidates with estimated semimajor axes above 20 au for visual review, a cut that could miss this object, and Table 2 gives no individual sky positions.
 
-I tested all 101 March entries at Pinball's location. I kept each nominal orbit size, shape and tilt, varied the orbital phase in 0.05° steps, tried both directions across the ecliptic and accounted for Subaru's velocity. The target moved 7.69″ west and 2.60″ north per hour on March 18. The smallest vector differences were 0.36″ per hour for 20150312-0330.cand096 and 0.41″ per hour for cand099. Their nominal green magnitudes of 25.40 and 24.36 also differ from the two Pinball reports at 26.2 and 26.6. Faint-source errors, brightness changes and uncertain orbits limit these comparisons.
+I tested all 101 March entries at this object's position. I kept each nominal semimajor axis, eccentricity and inclination, varied the orbital phase in 0.05° steps, tried both directions across the ecliptic and included Subaru's velocity. On 18 March the target moved 7.69″ per hour west and 2.60″ per hour north. The smallest rate differences were 0.36″ per hour for 20150312-0330.cand096 and 0.41″ per hour for cand099. Their nominal g magnitudes of 25.40 and 24.36 also differ from the two g-band reports at 26.2 and 26.6. Faint-source errors, brightness variation and uncertain orbits limit these comparisons.
 
-These are leads for checking identities. The screen ignores orbit uncertainties, light-time derivatives and small changes in apparent velocity during the night. It cannot establish either match or rule one out. The most useful missing data are the original times and sky positions for the authors' March tracks. [Motion differences](rates.csv) · [Calculation](chen.py)
+These two candidates are leads for an identity check. The screen ignores orbit uncertainties, light-time derivatives and small changes in apparent rate during the night, so it can neither confirm nor rule out a match. The most useful missing data are the original times and positions of the authors' March tracks. [Rate differences](rates.csv) · [Calculation](chen.py)
 
 ## Cross-checks on the evidence
 
-I used only our March 16, 18 and 25 image centers to predict two other nights. The best fit misses the original March 20 positions by 0.14″ and 0.35″ and the possible March 22 spot by 0.17″, about one Subaru pixel. This retrospective test uses images we located with help from the original reports. The two outer nights alone leave the intervening path poorly constrained. [All trial distances](../../extension/bridge.csv)
+Using only my 16, 18 and 25 March centroids, the best fit misses the two 20 March MPC positions by 0.14″ and 0.35″ and the possible 22 March source by 0.17″, about one HSC pixel. This test is retrospective, because I found the images with help from the original reports, and the outer nights alone leave the intervening path poorly constrained. [All trial distances](../../extension/bridge.csv)
 
-On March 24 the Canada–France–Hawaii Telescope took ten MegaCam images. The 19-position orbit moves the forecast by less than 0.05″ from the original prediction. After masking detector padding and subtracting background light, the green, red and i-band combination scores 2.70 times local scatter. Of 1,836 displaced paths, 16 score at least as high. The later half scores only 1.32. This falls short of our five-scatter threshold. **I count no additional night.** [CFHT comparison](cfht.csv)
+On 24 March, the Canada–France–Hawaii Telescope took ten MegaCam images of the field. The 19-position orbit moves the forecast by less than 0.05″ from the original prediction. After masking detector padding and subtracting background, the combined g, r and i score is 2.70 times the local scatter. Of 1,836 displaced paths, 16 score at least as high, and the later half of the sequence scores only 1.32. This falls short of the threshold of 5, so **I count no additional night.** [CFHT comparison](cfht.csv)
 
-## Replay and limits
+## Reproduce
 
-Run from the repository root. The second command needs the paper as layout-preserving text from pdftotext -layout. The last command prints a request body for the MPC read-only CND lookup. The isolated-file and CFHT tables summarize separate archive tests and lack a standalone replay here.
+Run from the repository root. `chen.py` needs the paper as layout-preserving text: download the PDF from [arXiv:1705.01722](https://arxiv.org/abs/1705.01722) and convert it with `pdftotext -layout`. `query.py` prints a request body for the read-only MPC near-duplicate lookup. The isolated-file and CFHT tables summarize separate archive tests and have no standalone replay here.
 
 ```sh
 python extension/bridge.py

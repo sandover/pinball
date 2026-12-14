@@ -21,7 +21,7 @@ fig = plt.figure(figsize=(12, 7), facecolor="#071528")
 fig.text(
     0.055,
     0.933,
-    "Pinball   /   A fourth night in Subaru images",
+    "Pinball   /   HSC detections on 16 March 2015",
     size=22,
     color="white",
     weight="bold",
@@ -29,7 +29,7 @@ fig.text(
 fig.text(
     0.055,
     0.882,
-    "March 16, 2015     •     Eight 200-second exposures, 10:59–13:31 UTC     •     Stars held fixed",
+    "Eight 200 s z-band exposures, 10:59–13:31 UTC     •     Static sky subtracted",
     color="#a6cadd",
     size=13,
 )
@@ -56,7 +56,7 @@ for k, s in enumerate([slice(0, 4), slice(4, 8)]):
 fig.text(
     0.055,
     0.421,
-    "Gold circles follow the original forecast. The dot travels about 21 arcseconds. One more exposure lacked usable pixels.",
+    "Gold circles: positions predicted from the 18, 20 and 25 March tracklets. The source moves about 21″. A ninth exposure has no usable pixels.",
     color="#b6ccd9",
     size=11,
 )
@@ -65,7 +65,7 @@ ref = np.nanmean([q[1] for q in src[:-1]], axis=0)
 d = src[-1][1]
 x, y = target["xy"][0]
 for i, (label, arr) in enumerate(
-    [("March 20 sky", ref), ("March 22", d), ("Difference", d - ref)]
+    [("Reference", ref), ("22 March", d), ("Difference", d - ref)]
 ):
     ax = fig.add_axes([0.055 + i * 0.17, 0.082, 0.157, 0.246])
     q = scale(gaussian_filter(np.nan_to_num(arr), 1.5))
@@ -78,7 +78,7 @@ for i, (label, arr) in enumerate(
 fig.text(
     0.588,
     0.317,
-    "March 22   /   A possible fifth night",
+    "22 March   /   Single-exposure candidate",
     color="white",
     size=14,
     weight="bold",
@@ -86,7 +86,7 @@ fig.text(
 fig.text(
     0.588,
     0.267,
-    "The same forecast leads to a bright dot in one\nexposure. Three earlier images show no steady\nsource there. Only one image covers this spot\ncleanly, so we cannot check motion.",
+    "One exposure shows a source at the predicted\nposition. Three reference images show no static\nsource there. No second clean exposure covers\nthis position, so motion on 22 March is untested.",
     color="#b6ccd9",
     size=11.5,
     va="top",
@@ -95,7 +95,7 @@ fig.text(
 fig.text(
     0.055,
     0.028,
-    "Subaru Hyper Suprime-Cam  •  HSC-SSP PDR3 Wide  •  Upper panels show filtered brightness after subtracting stationary light.",
+    "Subaru HSC  •  HSC-SSP PDR3 Wide  •  All panels smoothed; upper panels after static-sky subtraction",
     color="#91afbf",
     size=9,
 )
@@ -112,7 +112,7 @@ fig.subplots_adjust(left=0.17, right=0.88, top=0.77, bottom=0.17)
 fig.text(
     0.075,
     0.91,
-    "Which image belongs to which time?",
+    "Time-order test, 16 March 2015",
     size=21,
     color="white",
     weight="bold",
@@ -120,7 +120,7 @@ fig.text(
 fig.text(
     0.075,
     0.854,
-    "Each row tests eight forecasts on one Subaru image from March 16, 2015.",
+    "Each row measures one exposure at all eight predicted positions.",
     size=12,
     color="#badbe9",
 )
@@ -156,7 +156,7 @@ ax.set_ylabel("Image time, UTC", color="#badbe9", labelpad=8)
 fig.text(
     0.075,
     0.045,
-    "Gold outlines show the actual order, which earns the largest sum of all 40,320 orders.\nRed means excess light after subtracting stationary sources. Blue means a deficit.",
+    "Gold outlines: true time order, which gives the highest total of all 40,320 assignments.\nRed: excess flux after static-sky subtraction. Blue: deficit.",
     size=11,
     color="#badbe9",
 )

@@ -1,43 +1,45 @@
-# What nine days of motion tell us
+# Primary orbit fit
 
-**One path fits all 15 positions across four nights. Many different distances still work.** Our best trial puts the body 13.33 astronomical units (au) from the Sun on March 16, 2015. One au is the average Earth–Sun distance. A trial at 22 au misses the measurements by just 0.016 arcseconds more on average.
+A single heliocentric orbit fits all 15 primary positions on four nights with 0.138″ RMS, but the nine-day arc leaves distance poorly constrained. The best trial lies 13.33 au from the Sun on 16 March 2015. A trial at 22 au has an RMS only 0.016″ larger. From 12.25 to 23 au the RMS stays between 0.139″ and 0.156″. It rises sharply at both ends, where the bound-orbit requirement takes effect.
 
-![Typical angular error across the range of solar distances that fit the observations](distance.png)
+![RMS residual across trial heliocentric distances](distance.png)
 
-A dot crossing the sky gives us a direction. We need its distance and how rapidly that distance changes to work out its orbit. On a short stretch of sky, a change in the trial distance can compensate for a change in speed. The sharp rise at each end here also depends on our assumption that the Sun holds the object in orbit.
+This figure, from `plot.py`, marks the interval of low-residual trials. The root-level `distance.png`, from `distance.py`, shows the same scan with planetary orbital radii for scale.
 
-## Check the measurements
+## Inputs
 
-The [position table](positions.csv) gives times in UTC and equatorial coordinates in degrees. We retain extra digits to support numerical replay. They do not measure accuracy.
+The [position table](positions.csv) gives UTC times and equatorial coordinates in degrees. The extra digits support numerical replay and do not indicate accuracy.
 
-- **March 18, 20 and 25.** [Eight original reports](original.json) come from the Minor Planet Center’s [WAMO service](https://data.minorplanetcenter.net/api/wamo) for H376397, H414940 and H414949 at station T09. The December 12, 2026 check returned status I (isolated) and no designation. We preserve the original 80-column observations and submission identifiers. Catalog status can change. We use the recorded fractional UTC day, without shifting the reports to camera times.
-- **March 16.** [Eight center fits](single.csv) come from [Subaru images](../centroids/README.md). Seven yield separate positions. The fit for visit 23188 reached the edge of its search box, so we exclude it. This leaves 15 positions in the primary fit. Shared sky templates and calibration can correlate errors within a night.
-- **March 22.** We exclude [visit 25046](march22.csv) from every orbit fit. The point lies 0.31 arcseconds from the four-night prediction. The team had already seen the feature before this fit, and used a related forecast to center the image search. This is a consistency check. A single image cannot show motion.
+- **18, 20 and 25 March.** [Eight MPC positions](original.json) for H376397, H414940 and H414949 at station T09, from the MPC [WAMO service](https://data.minorplanetcenter.net/api/wamo). On 12 December 2026 all eight had status `I` (isolated) and no designation. I keep the original 80-column records and submission identifiers, and I use the reported fractional UTC day without shifting it to exposure midpoints.
+- **16 March.** [Eight centroid fits](single.csv) from [Subaru images](../centroids/README.md). The fit for visit 23188 reached the edge of its search box, so I exclude it, which leaves seven positions. Shared sky templates and calibration can correlate errors within the night.
+- **22 March.** I exclude [visit 25046](march22.csv) from every fit. The source lies 0.31″ from the four-night prediction. I had seen the feature before this fit and used a related forecast to center the image search, so this is a consistency check on a single exposure, which cannot show motion.
 
-## Withhold a night
+## Withheld-night tests
 
-Each row below uses only the other three nights to predict every position on the omitted night. The [table](positions.csv) records each discrepancy. March 16 positions came from a search near an earlier forecast, so the test checks the linkage within that search area. It cannot establish a false-match probability.
+Each row fits the other three nights and predicts every position on the omitted night. The [table](positions.csv) records each residual. The 16 March positions came from a search near an earlier forecast, so this test checks consistency within that search area and gives no false-match probability.
 
-| Night omitted | Largest miss in arcseconds |
+| Night omitted | Largest residual (″) |
 |---|---:|
-| March 16 | 0.42 |
-| March 18 | 0.27 |
-| March 20 | 0.29 |
-| March 25 | 1.25 |
+| 16 March | 0.42 |
+| 18 March | 0.27 |
+| 20 March | 0.29 |
+| 25 March | 1.25 |
 
-The March 25 test makes the longest extrapolation. It projects five days beyond the last training night from a span of only four days.
+Omitting 25 March requires the longest extrapolation: five days beyond a four-day arc.
 
-## Reproduce offline
+## Method
 
-From the repository root, with the packages in requirements.txt, run
+The [fit](fit.py) computes Subaru's position from MPC station T09, Earth rotation and the Astropy built-in solar-system ephemeris. It uses TDB for the dynamics, solar gravity only, and three light-time iterations. It minimizes equal-weight angular residuals from seven starting distances. The optimizer uses a cubic expansion for speed, and the final residuals come from numerical integration. The [solution](summary.json) gives the heliocentric equatorial state, position in au and velocity in au per day, at the first observation time in MJD (TDB).
+
+The RMS across the 15 positions is 0.138″, and the largest residual is 0.277″. The [distance scan](profile.csv) refits the two angles and three velocity components every 0.25 au from 10 to 27 au, requiring speeds below local solar escape speed. All 69 trials converged. Trials from 12.25 to 24.25 au meet a working tolerance of 0.25″ RMS. This tolerance defines the search and carries no statistical confidence level. Observations in another season could separate these solutions.
+
+The state describes consistency over nine days. It is not suitable for long-term prediction or as observatory-ready astrometry.
+
+## Reproduce
+
+From the repository root, with the packages in requirements.txt:
 
 ```sh
 python orbit/fit.py
 python orbit/plot.py
 ```
-
-The [fit](fit.py) calculates Subaru's position from MPC station T09, the rotating Earth and Astropy’s built-in solar ephemeris. It uses TDB for orbital dynamics, models the Sun’s gravity alone and iterates light travel time three times. It minimizes equal-weight angular discrepancies over seven starting distances. The optimizer uses a cubic expansion for speed. We recompute the final errors by integrating the equations of motion. The [solution](summary.json) gives the Sun-relative equatorial state at the first reception time in modified Julian days (TDB). The first three numbers give position in au and the final three give velocity in au per day.
-
-The root-mean-square angular error across 15 positions is 0.138 arcseconds. The largest miss is 0.277. The [distance scan](profile.csv) refits the two starting angles and three velocity components every 0.25 au from 10 to 27 au. We require speeds below local solar escape speed. All 69 grid trials converged. Trials from 12.25 through 24.25 au meet our working cutoff of 0.25 arcseconds RMS. This cutoff serves as a search tolerance and carries no statistical confidence level. A new observing season could distinguish these paths.
-
-The calculations test consistency over nine days. Avoid using this state as a long-term prediction or as observatory-ready astrometry.

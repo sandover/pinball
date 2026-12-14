@@ -14,17 +14,17 @@ fig, ax = plt.subplots(figsize=(9, 4.3), layout="constrained")
 ax.axhspan(0.115, 0.25, color="#e8f5f3")
 ax.axhline(0.25, color="#277970", linestyle="--")
 ax.plot(r, error, "o-", color="#142e4f", ms=3, lw=2)
-ax.text(15.2, 0.258, "Search cutoff  •  0.25 arcseconds", color="#15635e")
-ax.text(14.2, 0.173, "Nearly flat across a wide range of distances", color="#142e4f")
+ax.text(15.2, 0.258, "Search cutoff, 0.25″", color="#15635e")
+ax.text(14.2, 0.173, "RMS changes by less than 0.02″ from 12.25 to 23 au", color="#142e4f")
 ax.set(
     xlim=(11.6, 25),
     ylim=(0.115, 0.30),
     xticks=np.arange(12, 25, 2),
-    xlabel="Distance from the Sun on March 16, 2015 (au)",
-    ylabel="RMS error (arcseconds)",
+    xlabel="Heliocentric distance on 16 March 2015 (au)",
+    ylabel="RMS residual (″)",
 )
 ax.set_title(
-    "How well can each orbit fit the same 15 positions?",
+    "Fit RMS versus heliocentric distance, 15 positions",
     loc="left",
     fontweight="bold",
     pad=14,

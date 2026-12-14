@@ -1,58 +1,60 @@
-# Pinball · A fourth night for a possible world among the giant planets
+# Pinball · A proposed four-night linkage of a faint Centaur candidate
 
 **Brandon Harvey · 14 December 2026 · Proposed linkage, open for independent review**
 
-I propose that three separate reports from Subaru show the same small body orbiting the Sun. The reports cover March 18, 20 and 25, 2015. Their motion led me to **eight earlier photographs from March 16**. A faint dot crosses the field where the three-night orbit predicts it should.
+I propose that three isolated Subaru/COIAS tracklets, H376397 (18 March 2015), H414940 (20 March) and H414949 (25 March), belong to one outer-Solar-System object. A heliocentric orbit fitted to those eight positions predicted a path on 16 March 2015, and eight Hyper Suprime-Cam z-band exposures show a faint source moving along it for 152 minutes.
 
-[Observation timeline](TIMELINE.md) · [Positions and orbit](orbit/README.md) · [Replay the timing test](photometry/Replay.ipynb) · [Prior reports and data credits](identity/README.md)
+- **Primary fit:** 15 positions on four nights, the eight MPC positions plus seven centroids I measured on 16 March. The RMS residual is 0.138″ and the largest residual is 0.277″.
+- **Extended fit:** 19 positions, adding my centroids from extra visits 23754 and 23854 (18 March) and 25950 and 25974 (25 March). The RMS residual is 0.131″.
+- **Distance:** heliocentric distances of about 12–24 au fit equally well. From 12.25 to 23 au the RMS changes by less than 0.02″, and both limits come from requiring a bound orbit. Diurnal parallax weakly favors the near end, about 13 au.
+- **22 March:** one exposure (visit 25046) shows a source 0.31″ from the four-night prediction, which I keep out of every fit.
 
-![Eight Subaru views of the moving source above a separate March 22 comparison](photometry/march.png)
+![Eight Subaru views of the moving source above a separate 22 March comparison](photometry/march.png)
 
-*Subaru Telescope / NAOJ, Hyper Suprime-Cam Subaru Strategic Program, Public Data Release 3 Wide. Analysis by Brandon Harvey. The gold circles mark predictions. The lower panels show a possible fifth date with only one usable exposure.*
+*Subaru Telescope / NAOJ, HSC-SSP PDR3 Wide. Gold circles mark predictions; the lower panels show the 22 March exposure.*
 
-**Follow-up.** [Four extra measurements](extension/README.md) bring the total to 19 positions on four nights. On March 25 we can follow the dot for 96 minutes. March 22 remains tentative.
+## 16 March recovery
 
-[Did anyone already link these sightings?](identity/overlap/README.md) The MPC lookup returns the eight original reports alone. A 2018 study searched the same field. Its published tables leave the identity open.
+Of the 40,320 ways to assign the eight usable exposures to the eight predicted positions, the chronological order gives the highest total score, and seven exposures peak at their own position.
 
-## Can we tell which picture came first?
+![The diagonal shows the response at each exposure's own predicted position](photometry/order.png)
 
-I compared the light at eight predicted positions in each of the eight images. There are **40,320 ways** to pair the pictures with those positions. The true time order gave the highest total. Seven of the eight pictures favored their own predicted position individually.
+The test shows motion but gives no false-alarm probability, because I chose the field from the earlier reports and the exposures share a background. None of 136 control paths matches the target at the original forecast. In the wider search over trial orbits, one control, driven by a single bright frame, matches or exceeds it, which fails a criterion in my [test plan](photometry/plan.md). [Tests and controls](photometry/README.md)
 
-![The diagonal shows the response at each exposure’s own predicted position](photometry/order.png)
+## Distance and direction
 
-That result supports motion. It gives no probability of a discovery. We chose the field using the earlier reports, and the images share a background. In the wider search one of 136 comparison paths beat the target, missing a criterion in the [original plan](photometry/plan.md). A single frame drove that result. At the original forecast, before adjusting the path, none beat it. [Tests, controls and limitations](photometry/README.md)
+![Trial distance and fit RMS, with Saturn, Uranus and Neptune for scale](distance.png)
 
-## How far away?
+Planet labels mark approximate orbital radii ([figure script](distance.py)). Best fits below about 19.6 au are prograde, and best fits beyond it are retrograde ([direction tests](direction/README.md)). [Diurnal parallax](daily/README.md) gives 0.0844 ± 0.0189 au⁻¹ in inverse geocentric distance, which favors the prograde solutions, but errors shared within a night can weaken that result. A 29 March exposure and two extra 20 March visits add no secure positions.
 
-Seven [new positions](centroids/README.md) and eight [previously reported positions](orbit/original.json) fit one orbit with a typical error of about **0.14 arcseconds**. The dot moved about 21 arcseconds on March 16 alone.
+## Status and credit
 
-The best fit puts it about 13 times as far from the Sun as Earth, between Saturn and Uranus. Trial distances from 12.25 to 24.25 times Earth’s distance also meet our cutoff. The cutoff describes our search and carries no statistical confidence level. We cannot determine a precise diameter or a long-term orbit. [Explore the distance ambiguity](orbit/README.md)
+On 14 December 2026 the Minor Planet Center (MPC) listed all eight original positions as isolated, with no designation ([snapshot](identity/status.json)), though another team may already have linked them. COIAS contributors measured and reported those positions from Subaru images. My contribution is the proposed linkage, the 16 March recovery and this analysis, with help from OpenAI Codex on archive searches, software, tests and drafting. I have not submitted the new positions to the MPC and claim no designation or discovery credit. Please cite [this release](CITATION.cff) and [credit the original sources](identity/README.md). [Timeline](TIMELINE.md)
 
-![Trial distance and fit error, with Saturn, Uranus and Neptune for scale](distance.png)
+The repository has no obs80 or ADES file of the new positions yet, because the centroid fits give no per-position astrometric uncertainties.
 
-Planet labels show approximate orbital radii for scale. [Rebuild the graph](distance.py). The orbit predicts the single March 22 point to within 0.31 arcseconds. We saw that feature before the fit and lack a second exposure showing motion that night.
+## Folders
 
-## Which way does it travel?
+| Folder | Contents |
+|---|---|
+| [orbit/](orbit/README.md) | The 15-position primary fit, distance scan and withheld-night tests |
+| [photometry/](photometry/README.md) | The 16 March detection: forecast, image scores, controls and ordering test |
+| [centroids/](centroids/README.md) | 16 March and 22 March centroid measurements |
+| [extension/](extension/README.md) | The four extra positions, the 19-position fit and the 22 March search |
+| [daily/](daily/README.md) | Diurnal parallax constraint on distance |
+| [direction/](direction/README.md) | Prograde and retrograde solutions, and the 29 March search |
+| [contrast/](contrast/README.md) | The two extra 20 March visits |
+| [identity/](identity/README.md) | MPC records, known-object screens, credits and the earlier-linkage search |
 
-The [follow-up analysis](direction/README.md) found two very different possibilities. A nearby orbit goes around the Sun with the planets. A more distant orbit can go the other way. [The slight shift caused by Earth’s rotation](daily/README.md) favors the nearer solution, but errors shared across an observing night can weaken that clue. A March 29 image failed to settle the question. A [separate March 20 check](contrast/README.md) found a weak hint near a bright star. The primary position count remains 15.
+## Reproduce
 
-[Original evidence release](https://github.com/sandover/pinball/releases/tag/v1.0.0) · [Review the March 29 search](direction/march29.csv)
-
-## Credit and status
-
-Subaru took the photographs. Contributors to the COIAS program reported the original eight positions under H376397, H414940 and H414949. My contribution is the proposed link and my analysis of the earlier moving sequence. I used OpenAI Codex to help search, write software, run the tests and prepare this record.
-
-**Pinball is an informal working name.** On December 14, 2026, the [Minor Planet Center lookup](identity/status.json) returned all eight original positions as isolated, with no designation. Another team could already have it. I make no claim to an official designation or discovery credit. Please cite [this release](CITATION.cff) for the analysis and [credit the original sources](identity/README.md).
-
-## Check the evidence
-
-From the repository root, the first command runs offline with Python alone. The orbit calculation needs the scientific packages in requirements.txt.
+From the repository root, with Python 3.13. The first two commands need only the standard library.
 
 ```sh
 python photometry/replay.py
+python verify.py
 python -m pip install -r requirements.txt
 python orbit/fit.py
-python verify.py
 ```
 
-For a fresh measurement, [request the Subaru cutouts](photometry/README.md) and [remeasure the centers](centroids/README.md). The repository contains derived data and figures. Subaru supplies the original images. To report a discrepancy or earlier identification, open a GitHub issue with the exposure IDs and the comparison.
+To remeasure from the images, [request the Subaru cutouts](photometry/README.md#replay-from-the-images). Please report discrepancies or earlier identifications as GitHub issues, citing exposure IDs.

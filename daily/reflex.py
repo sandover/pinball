@@ -288,14 +288,14 @@ fig, (left, right) = plt.subplots(
 )
 for date, color in zip(np.unique(day), ["#067d76", "#bf6753", "#7160ac", "#3a6385"]):
     use = day == date
-    left.scatter(x[use, 0], y[use, 0], s=50, color=color, label=f"March {date}")
+    left.scatter(x[use, 0], y[use, 0], s=50, color=color, label=f"{date} March")
 u = np.linspace(-2.75, 2.75, 100)
 left.plot(u, u * q, color="#1c2f46", lw=2, label="Best joint slope")
 left.plot(u, u * 0.04301, color="#808080", ls="--", label="24.25 au trial")
 left.set(
-    xlabel="Expected eastward shift at 1 au (arcseconds)",
-    ylabel="Measured eastward shift (arcseconds)",
-    title="Daily motion after removing the smooth path",
+    xlabel="Expected eastward diurnal parallax at 1 au (″)",
+    ylabel="Measured eastward residual (″)",
+    title="Diurnal parallax residuals",
 )
 left.legend(ncol=2, fontsize=8, frameon=False)
 table = np.genfromtxt("sensitivity.csv", delimiter=",", names=True)
@@ -314,8 +314,8 @@ right.axvline(0.08108, color="#067d76", ls=":")
 right.set(
     yticks=np.arange(5),
     yticklabels=["All nights", "Omit 16", "Omit 18", "Omit 20", "Omit 25"],
-    xlabel="Inverse distance from Earth (1/au)",
-    title="How stable is the slope?",
+    xlabel="Inverse geocentric distance (1/au)",
+    title="Slope with one night omitted",
     ylim=(4.6, -0.6),
 )
 for ax in (left, right):
