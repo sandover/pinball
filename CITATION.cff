@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Please cite this proposed linkage and credit the original observers, the MPC and the HSC survey separately."
+type: dataset
+title: "Pinball · A proposed four-night linkage of Subaru observations in March 2015"
+authors:
+  - family-names: Harvey
+    given-names: Brandon
+version: "1.0.0"
+date-released: 2026-12-14
+repository-code: "https://github.com/sandover/pinball"
+url: "https://github.com/sandover/pinball/releases/tag/v1.0.0"

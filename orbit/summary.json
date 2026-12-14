@@ -1,0 +1,46 @@
+{
+  "epoch_mjd_tdb": 57097.45843523799,
+  "state": [
+    -13.331237749710183,
+    -0.09142445217992076,
+    0.0029049462929413815,
+    0.00021812761302730932,
+    -0.005001005009830084,
+    -0.0030969269052061547
+  ],
+  "radius_au": 13.331551552931383,
+  "rms_arcsec": 0.13813832249741725,
+  "max_arcsec": 0.2772199480235281,
+  "converged": true,
+  "march22": {
+    "predicted_ra_deg": 180.4637897250892,
+    "predicted_dec_deg": -0.02940096182978477,
+    "error_arcsec": 0.30533543876059754
+  },
+  "leave_out": {
+    "16": {
+      "trained_rms_arcsec": 0.16721220491973862,
+      "radius_au": 12.314905256564762,
+      "max_prediction_error_arcsec": 0.42170757584153823
+    },
+    "18": {
+      "trained_rms_arcsec": 0.13110842208781057,
+      "radius_au": 12.182324999650024,
+      "max_prediction_error_arcsec": 0.27243741893809764
+    },
+    "20": {
+      "trained_rms_arcsec": 0.1129494236417005,
+      "radius_au": 12.460509813879368,
+      "max_prediction_error_arcsec": 0.2945979574174232
+    },
+    "25": {
+      "trained_rms_arcsec": 0.12498470860921713,
+      "radius_au": 12.830128107824741,
+      "max_prediction_error_arcsec": 1.2492073568390274
+    }
+  },
+  "sampled_interval_au_at_0_25_arcsec": [
+    12.25,
+    24.25
+  ]
+}

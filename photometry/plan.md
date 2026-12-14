@@ -1,0 +1,3 @@
+# Pinball · frozen Subaru search
+
+Use 81 bound March fits with RMS at most 0.25 arcseconds. The best trial sets the primary prediction. First recover the old detections on March 18, 20 and 25. Evaluate extra visits separately from the eight published positions. For March 16, 22 and 29 compare the nominal trajectory against parallel tracks through nearby sky and search the full sampled family plus a 0.34 arcsecond tolerance. Require a score of 5, at least two positive exposures and no comparable maximum in the translated control tracks to flag a new night. Check masks, interleaved splits when available and stationary light before linking. Masked visits provide no evidence either way.
