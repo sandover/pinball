@@ -16,7 +16,7 @@ All observing times are UTC. The 2015 dates give when Subaru took the exposures,
 
 - **2015:** Subaru Telescope observed this field with Hyper Suprime-Cam.
 - **24 November 2024 and 31 January 2025:** the MPC received the COIAS submissions now carrying the three tracklet identifiers ([records](orbit/original.json)). Each identifier labels one night's tracklet and does not link the three.
-- **14 December 2026:** I released v1.0.0, which proposed the linkage and the 16 March recovery. OpenAI Codex assisted with software, archive searches, analysis and writing.
+- **14 December 2026:** I published the record proposing the linkage and the 16 March recovery. OpenAI Codex assisted with software, archive searches, analysis and writing.
 - **14 December 2026, later the same day:** I compared prograde and retrograde solutions, measured diurnal parallax, added four extra positions and revisited 20, 22 and 29 March. These tests add no confirmed night.
 
 I have not submitted the new positions to the MPC. The GitHub releases date this proposal, and the question of discovery credit remains open.

@@ -17,7 +17,7 @@ In the two extra 25 March images (25950 and 25974), centroids from the unsubtrac
 
 | Input | Positions | Best heliocentric distance (au) | RMS (″) |
 |---|---:|---:|---:|
-| Primary fit (v1.0.0) | 15 | 13.33 | 0.138 |
+| Primary fit | 15 | 13.33 | 0.138 |
 | Primary plus four extra centroids | 19 | 12.82 | 0.131 |
 | My centroids on 16, 18 and 25 March | 16 | 12.94 | 0.063 |
 | My centroids plus the two 20 March MPC positions | 18 | 12.18 | 0.100 |

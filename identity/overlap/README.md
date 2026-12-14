@@ -26,6 +26,10 @@ Using only my 16, 18 and 25 March centroids, the best fit misses the two 20 Marc
 
 On 24 March, the Canada–France–Hawaii Telescope took ten MegaCam images of the field. The 19-position orbit moves the forecast by less than 0.05″ from the original prediction. After masking detector padding and subtracting background, the combined g, r and i score is 2.70 times the local scatter. Of 1,836 displaced paths, 16 score at least as high, and the later half of the sequence scores only 1.32. This falls short of the threshold of 5, so **I count no additional night.** [CFHT comparison](cfht.csv)
 
+## Three apparent 2019 matches fail a second date
+
+I fit the 19 positions from 2015 with one date from each 2019 group, including planetary gravity. I then predicted the observations under the same identifier on the other date. H258699 misses April 5 by 379″ after fitting April 4. HmZr2Wg and HmZr1tV miss May 4 by 115″ and 98″ after fitting May 5. These are root mean square separations. I exclude all three from the orbit. The [observations and residuals](holdout.json) include separate trials that fit both dates together. The latter trial for HmZr2Wg did not converge. All three prediction trials converged.
+
 ## Reproduce
 
 Run from the repository root. `chen.py` needs the paper as layout-preserving text: download the PDF from [arXiv:1705.01722](https://arxiv.org/abs/1705.01722) and convert it with `pdftotext -layout`. `query.py` prints a request body for the read-only MPC near-duplicate lookup. The isolated-file and CFHT tables summarize separate archive tests and have no standalone replay here.
