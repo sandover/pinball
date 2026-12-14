@@ -130,6 +130,34 @@ def march22(filename):
     )
 
 
+def fit_center(data, xx, yy, x, y, exp, speed, sig):
+    ok = np.isfinite(data)
+    vec = (
+        np.c_[xx[ok] - x, yy[ok] - y][:, None, :]
+        - np.linspace(-0.45, 0.45, 10)[None, :, None] * exp * speed
+    )
+
+    def residual(q):
+        psf = np.exp(-np.sum((vec - q[:2]) ** 2, axis=2) / (2 * sig**2)).mean(1)
+        return psf / psf.sum() * q[2] + q[3] - data[ok]
+
+    fit = min(
+        [
+            least_squares(
+                residual,
+                [a, b, 1, 0],
+                bounds=([-5, -5, 0, -20], [5, 5, 20, 20]),
+                loss="soft_l1",
+                f_scale=np.nanstd(data),
+            )
+            for a in (-3, 0, 3)
+            for b in (-3, 0, 3)
+        ],
+        key=lambda r: r.cost,
+    )
+    return fit.x
+
+
 def main():
     group = load(sys.argv[1], "16")
     times = Time([g[0] for g in group])
@@ -158,31 +186,7 @@ def main():
             data = img[sl] - np.nanmedian(refs, axis=0)
             if not np.isfinite(data[8:13, 8:13]).all():
                 continue
-            ok = np.isfinite(data)
-            vec = (
-                np.c_[xx[ok] - x, yy[ok] - y][:, None, :]
-                - np.linspace(-0.45, 0.45, 10)[None, :, None] * exp * speed
-            )
-
-            def residual(q):
-                psf = np.exp(-np.sum((vec - q[:2]) ** 2, axis=2) / (2 * sig**2)).mean(1)
-                return psf / psf.sum() * q[2] + q[3] - data[ok]
-
-            fit = min(
-                [
-                    least_squares(
-                        residual,
-                        [a, b, 1, 0],
-                        bounds=([-5, -5, 0, -20], [5, 5, 20, 20]),
-                        loss="soft_l1",
-                        f_scale=np.nanstd(data),
-                    )
-                    for a in (-3, 0, 3)
-                    for b in (-3, 0, 3)
-                ],
-                key=lambda r: r.cost,
-            )
-            q = fit.x
+            q = fit_center(data, xx, yy, x, y, exp, speed, sig)
             pos = w.all_pix2world([xy[k] + q[:2]], 0)[0]
             writer.writerow(
                 [
@@ -194,7 +198,6 @@ def main():
                     abs(q[:2]).max() > 4.99,
                 ]
             )
-
 
     result = march22(sys.argv[1])
     (HERE / "check22.json").write_text(json.dumps(result, indent=2) + "\n")
