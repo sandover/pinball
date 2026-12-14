@@ -2,6 +2,8 @@
 
 **Subaru took the images. Subaru/COIAS contributors reported eight positions. Brandon Harvey proposes that the three reports trace one object and identifies a fourth night in the archive.** Another team may have linked the records first. The Minor Planet Center (MPC) has yet to confirm this proposed identity.
 
+[Did anyone already link these sightings?](overlap/README.md) The MPC lookup returns the eight original reports alone. A 2018 study searched the same field. Its published tables leave the identity open.
+
 ## The earlier reports
 
 The [MPC status snapshot](status.json) records the observation IDs, original 80-column measurements and submission blocks. The first date below tells us when light reached Subaru. The second tells us when the MPC received the report. Neither dates public release.

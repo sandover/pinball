@@ -12,6 +12,8 @@ I propose that three separate reports from Subaru show the same small body orbit
 
 **Follow-up.** [Four extra measurements](extension/README.md) bring the total to 19 positions on four nights. On March 25 we can follow the dot for 96 minutes. March 22 remains tentative.
 
+[Did anyone already link these sightings?](identity/overlap/README.md) The MPC lookup returns the eight original reports alone. A 2018 study searched the same field. Its published tables leave the identity open.
+
 ## Can we tell which picture came first?
 
 I compared the light at eight predicted positions in each of the eight images. There are **40,320 ways** to pair the pictures with those positions. The true time order gave the highest total. Seven of the eight pictures favored their own predicted position individually.
