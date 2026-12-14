@@ -1,0 +1,3 @@
+# Pinball · March 20 supplemental exposures
+
+Test visits 24444 and 24450 against the same sky on March 22. Use 24382 and 24424 as recovery checks. Keep 24450 and 24424 separate as detector flag 2048 marks unresolved blends. Treat any gap as missing evidence. Predict using the public four-night fit before inspecting differences. Exclude the expected dot from all kernel fits. Prefer a positive score at the original position, consistent estimates across reference exposures and no comparable nearby stationary residuals. Look for projected motion consistent with 24382 and 24424, and require a score above five for an extra position. Keep masked results provisional.

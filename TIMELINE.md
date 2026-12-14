@@ -20,6 +20,8 @@ Additional exposures on March 18 and 25 support the motion on those nights. We c
 - **24 November 2024 and 31 January 2025** — The [MPC records](orbit/original.json) list earlier submissions of the observations now carrying the three identifiers. The identifiers label short trails. They do not establish that the three belong together.
 - **14 December 2026** — Brandon Harvey published this evidence for linking the three trails and recovering the March 16 sequence. The March 22 position remains a separate hypothesis. OpenAI Codex assisted with software, archive searches, analysis and writing.
 
+After the [first release](https://github.com/sandover/pinball/releases/tag/v1.0.0) on December 14, I compared prograde and retrograde orbits, checked the effect of Earth's rotation and revisited [March 20](contrast/README.md) and March 29. [Those tests](direction/README.md) add no confirmed dates.
+
 ## What would change the conclusion?
 
 An earlier report linking these trails would change the priority assessment. A known orbit that reproduces the positions and rates could settle the identity. A fresh measurement against reference stars could show that one night misses the others. A recovery weeks or months away could distinguish the many distances allowed by the nine-day span.

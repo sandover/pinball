@@ -28,6 +28,12 @@ The best fit puts it about 13 times as far from the Sun as Earth, between Saturn
 
 Planet labels show approximate orbital radii for scale. [Rebuild the graph](distance.py). The orbit predicts the single March 22 point to within 0.31 arcseconds. We saw that feature before the fit and lack a second exposure showing motion that night.
 
+## Which way does it travel?
+
+The [follow-up analysis](direction/README.md) found two very different possibilities. A nearby orbit goes around the Sun with the planets. A more distant orbit can go the other way. [The slight shift caused by Earth’s rotation](daily/README.md) favors the nearer solution, but errors shared across an observing night can weaken that clue. A March 29 image failed to settle the question. A [separate March 20 check](contrast/README.md) found a weak hint near a bright star. The primary position count remains 15.
+
+[Original evidence release](https://github.com/sandover/pinball/releases/tag/v1.0.0) · [Review the March 29 search](direction/march29.csv)
+
 ## Credit and status
 
 Subaru took the photographs. Contributors to the COIAS program reported the original eight positions under H376397, H414940 and H414949. My contribution is the proposed link and my analysis of the earlier moving sequence. I used OpenAI Codex to help search, write software, run the tests and prepare this record.
