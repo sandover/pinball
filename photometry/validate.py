@@ -54,6 +54,26 @@ def test(label, group, cap=None):
                 )
             )
         write("controls16.csv", rows)
+        comparison = []
+        for label2, j in (
+            ("candidate", 0),
+            ("highest_control", 1 + np.nanargmax(peaks[1:])),
+        ):
+            a, b = np.unravel_index(np.nanargmax(score[j]), score[j].shape)
+            for frame, vote in zip(group, v[:, j, a, b]):
+                comparison.append(
+                    dict(
+                        path=label2,
+                        visit=frame["info"]["visit"],
+                        dx=offset[j, 0],
+                        dy=offset[j, 1],
+                        trial=a,
+                        shift_x=search[b, 0],
+                        shift_y=search[b, 1],
+                        vote=round(vote, 3) if np.isfinite(vote) else "",
+                    )
+                )
+        write("comparison.csv", comparison)
     return dict(
         test=label,
         visits=" ".join(str(g["info"]["visit"]) for g in group),

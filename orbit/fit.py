@@ -191,6 +191,21 @@ def fit(times, obs, sky, axes, use, fixed=None):
 
 
 def main():
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--output",
+        type=Path,
+        help="New directory for fit tables. By default only check and print.",
+    )
+    options = parser.parse_args()
+    from tempfile import TemporaryDirectory
+
+    scratch = TemporaryDirectory()
+    output = options.output or Path(scratch.name)
+    if options.output:
+        output.mkdir(parents=True, exist_ok=False)
     old = [
         catalog_position(r["obs80"])
         for r in json.loads((ROOT / "original.json").read_text())
@@ -222,7 +237,7 @@ def main():
             radius_au=hold["radius_au"],
             max_prediction_error_arcsec=max(errors[days == day]),
         )
-    with (ROOT / "positions.csv").open("w") as f:
+    with (output / "positions.csv").open("w") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(
             [
@@ -248,7 +263,7 @@ def main():
                 ]
             )
     grid = []
-    with (ROOT / "profile.csv").open("w") as f:
+    with (output / "profile.csv").open("w") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["radius_au", "rms_arcsec", "optimizer_converged"])
         for radius in np.arange(10.0, 27.01, 0.25):
@@ -257,8 +272,31 @@ def main():
             if row["rms_arcsec"] <= 0.25:
                 grid.append(radius)
     summary["sampled_interval_au_at_0_25_arcsec"] = [min(grid), max(grid)]
-    (ROOT / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
+    (output / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
+    expected = json.loads((ROOT / "summary.json").read_text())
+    assert summary["converged"]
+    np.testing.assert_allclose(
+        summary["rms_arcsec"], expected["rms_arcsec"], atol=1e-4, rtol=0
+    )
+    assert (
+        summary["sampled_interval_au_at_0_25_arcsec"]
+        == expected["sampled_interval_au_at_0_25_arcsec"]
+    )
+    with (ROOT / "positions.csv").open() as f, (output / "positions.csv").open() as g:
+        for a, b in zip(csv.DictReader(f), csv.DictReader(g), strict=True):
+            assert (a["report_or_visit"], a["utc"], a["use"]) == (
+                b["report_or_visit"],
+                b["utc"],
+                b["use"],
+            )
+            np.testing.assert_allclose(
+                [float(a[k]) for k in ("ra_deg", "dec_deg")],
+                [float(b[k]) for k in ("ra_deg", "dec_deg")],
+                atol=1e-8,
+                rtol=0,
+            )
     print(json.dumps(summary, indent=2))
+    scratch.cleanup()
 
 
 if __name__ == "__main__":

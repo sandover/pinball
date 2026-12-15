@@ -4,6 +4,8 @@
 
 Three short sequences of Subaru measurements predicted where to look two days earlier. Eight exposures on March 16 show a faint source moving about 21″ in 152 minutes. The four nights constrain its path across the sky much better than its distance from the Sun.
 
+**Why the fourth night remains provisional.** One of 136 nearby comparison paths beat the candidate when I optimized the orbit and position. That fails my original acceptance rule. [Compare the exposures](REVIEW.md#which-frame-drives-the-comparison). Eight frames support the timing test. Seven centers enter the 15-position fit. Four extra measurements on existing nights bring the extended fit to 19.
+
 ![Eight Subaru exposures in time order with circles on the predicted path](photometry/prediction.gif)
 
 *The yellow ring follows the prediction from March 18, 20 and 25. The sky stays fixed. Each frame shows a score map after subtraction of the common background, with north up and east left. Exposure spacing varies.* [Watch without rings](photometry/blink.gif) · [Static sequence](photometry/march.png)
@@ -21,7 +23,7 @@ python -m pip install -r requirements.txt
 python verify.py
 ```
 
-Under a second. Expect 15 positions on four nights, RMS 0.1381″. The check recomputes the ordering and checks saved residuals. Run `python orbit/fit.py` in a scratch copy for a new fit. Timings come from one local run. The check verifies [input hashes](SHA256SUMS) and leaves the original detector measurements untouched.
+Under a second. Expect 15 positions on four nights, RMS 0.1381″. The check recomputes the ordering and checks saved residuals. Run `python orbit/fit.py` for a fresh fit and numerical comparison. Add `--output my-fit` to save the tables in a new directory. Timings come from one local run. The check verifies [input hashes](SHA256SUMS) and leaves the original detector measurements untouched.
 
 ## Observations and orbit
 

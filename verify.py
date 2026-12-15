@@ -61,3 +61,6 @@ if __name__ == "__main__":
             raise ValueError(f"Changed input: {name}")
     verify()
     subprocess.run([sys.executable, "photometry/replay.py"], check=True)
+
+    from check_tables import check as check_exports
+    check_exports()

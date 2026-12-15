@@ -64,11 +64,11 @@ def rebuild(archive):
         for script in scripts:
             subprocess.run([sys.executable, script, str(archive.resolve())], cwd=folder, check=True)
         tables = ["summary.csv", "frames.csv", "validation.csv", "controls16.csv",
-                  "order.csv", "order.json", "crossnight.csv"]
+                  "order.csv", "order.json", "crossnight.csv", "comparison.csv"]
         for name in tables:
             if (folder / name).read_text() != (HERE / name).read_text():
                 raise ValueError(f"{name} differs. Run {scripts} in a scratch copy to inspect.")
-        print("All seven image measurement files match.")
+        print("All eight image measurement files match.")
 
 
 if __name__ == "__main__":

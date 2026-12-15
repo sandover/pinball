@@ -37,9 +37,9 @@ The state describes consistency over nine days. It is not suitable for long-term
 
 ## Reproduce
 
-From the repository root, with the packages in requirements.txt:
+The first command checks the fit in temporary storage. The second also saves the tables to a new directory. The published inputs stay unchanged. Run from the root with the packages in requirements.txt.
 
 ```sh
 python orbit/fit.py
-python orbit/plot.py
+python orbit/fit.py --output my-fit
 ```
