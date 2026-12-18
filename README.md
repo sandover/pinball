@@ -2,57 +2,48 @@
 
 **Brandon Harvey · 14 December 2026 · Proposed linkage, open for independent review**
 
-Three short sequences of Subaru measurements predicted where to look two days earlier. Eight exposures on March 16 show a faint source moving about 21″ in 152 minutes. The four nights constrain its path across the sky much better than its distance from the Sun.
+**Three reported nights predict a possible fourth on March 16, 2015.** Eight Subaru exposures show a faint source moving about 21″ in 152 minutes. One of 136 nearby comparison paths beat the candidate after optimization. This failed the original acceptance rule, so March 16 remains provisional.
 
-**Why the fourth night remains provisional.** One of 136 nearby comparison paths beat the candidate when I optimized the orbit and position. That fails my original acceptance rule. [Compare the exposures](REVIEW.md#which-frame-drives-the-comparison). Eight frames support the timing test. Seven centers enter the 15-position fit. Four extra measurements on existing nights bring the extended fit to 19.
+[Download fit positions](astrometry/primary.psv) · [Check the evidence](REVIEW.md) · [Plan a follow-up](FOLLOWUP.md)
 
 ![Eight Subaru exposures in time order with circles on the predicted path](photometry/prediction.gif)
 
 *The yellow ring follows the prediction from March 18, 20 and 25. The sky stays fixed. Each frame shows a score map after subtraction of the common background, with north up and east left. Exposure spacing varies.* [Watch without rings](photometry/blink.gif) · [Static sequence](photometry/march.png)
 
-[Download fit positions](astrometry/primary.psv) · [Check the evidence](REVIEW.md) · [Plan a follow-up](FOLLOWUP.md)
-
-## Independent verification
-
-Use Python 3.13 from the repository root. After installation the check runs offline.
-
-```sh
-python3.13 -m venv .venv
-. .venv/bin/activate
-python -m pip install -r requirements.txt
-python verify.py
-```
-
-Under a second. Expect 15 positions on four nights, RMS 0.1381″. The check recomputes the ordering and checks saved residuals. Run `python orbit/fit.py` for a fresh fit and numerical comparison. Add `--output my-fit` to save the tables in a new directory. Timings come from one local run. The check verifies [input hashes](SHA256SUMS) and leaves the original detector measurements untouched.
-
 ## Observations and orbit
 
-I propose that three isolated Subaru/COIAS tracklets (short sequences of positions), H376397 (18 March 2015), H414940 (20 March) and H414949 (25 March), belong to one outer-Solar-System object. A heliocentric orbit fitted to those eight positions predicted a path on 16 March 2015, and eight Hyper Suprime-Cam z-band exposures show a faint source moving along it for 152 minutes.
+COIAS contributors reported eight positions under H376397, H414940 and H414949. Those observations on March 18, 20 and 25 predicted the earlier path.
 
-- **Primary fit:** 15 positions on four nights, the eight MPC positions plus seven centroids I measured on 16 March. The root mean square (RMS) position error is 0.138″ and the largest residual is 0.277″.
-- **Extended fit:** 19 positions, adding my centroids from extra visits 23754 and 23854 (18 March) and 25950 and 25974 (25 March). The RMS residual is 0.131″.
-- **Distance:** heliocentric distances of about 12–24 au fit equally well. From 12.25 to 23 au the RMS changes by less than 0.02″, and both limits come from requiring a bound orbit. Diurnal parallax weakly favors the near end, about 13 au.
-- **22 March:** one exposure (visit 25046) shows a source 0.31″ from the four-night prediction, which I keep out of every fit.
+| Fit | Measurements | RMS error |
+|---|---|---:|
+| [Primary](astrometry/primary.psv) | Eight reported positions plus seven March 16 centers | 0.138″ |
+| [Extended](astrometry/extended.psv) | Four extra centers on March 18 and 25 | 0.131″ |
 
-![Eight Subaru views of the moving source above a separate 22 March comparison](photometry/march.png)
+![Both fits use seven March 16 centers. The extended fit adds two centers on March 18 and two on March 25.](guide/result.png)
 
-*Subaru Telescope / NAOJ, HSC-SSP PDR3 Wide. Gold circles mark predictions; the lower panels show the 22 March exposure.*
+[Figure data and code](REPLAY.md#rebuild-the-figure)
+
+[Compare individual exposures](REPLAY.md#which-positions-count). The single [March 22 measurement](astrometry/excluded.psv) stays out of both fits.
 
 ## 16 March recovery
 
 Of the 40,320 ways to assign the eight usable exposures to the eight predicted positions, the chronological order gives the highest total score, and seven exposures peak at their own position.
 
-![The diagonal shows the response at each exposure's own predicted position](photometry/order.png)
+The eight frames test the order of motion. Only seven contribute measured centers. The exposures share a background, and the [competing path](REVIEW.md#which-frame-drives-the-comparison) depends heavily on one bright frame.
 
-The test shows motion but gives no false-alarm probability, because I chose the field from the earlier reports and the exposures share a background. None of 136 control paths matches the target at the original forecast. In the wider search over trial orbits, one control, driven by a single bright frame, matches or exceeds it, which fails a criterion in my [test plan](photometry/plan.md). [Tests and controls](photometry/README.md)
-
-When I let each of the 40,319 wrong time orders search 81 paths and 13 shifts, 13 reached the chronological score at the original forecast. None reached the optimized chronological score. [How the test works](REVIEW.md)
+[See the ordering test](REPLAY.md#16-march-recovery) · [Inspect the original plan](photometry/plan.md)
 
 ## Distance and direction
 
 ![Trial distance and fit RMS, with Saturn, Uranus and Neptune for scale](distance.png)
 
-Planet labels mark approximate orbital radii ([figure script](distance.py)). Best fits below about 19.6 au are prograde, and best fits beyond it are retrograde ([direction tests](direction/README.md)). [Diurnal parallax](daily/README.md) gives 0.0844 ± 0.0189 au⁻¹ in inverse geocentric distance, which favors the prograde solutions, but errors shared within a night can weaken that result. A 29 March exposure and two extra 20 March visits add no secure positions.
+Bound solutions fit about equally well from 12 to 24 astronomical units. The preferred [direction of motion](direction/README.md) changes near 19.6 au. [Diurnal parallax](daily/README.md) weakly favors the nearer solutions, subject to errors shared within each night.
+
+## Independent verification
+
+Run `python verify.py` after [installing the requirements](REPLAY.md#check-the-saved-evidence).
+
+The check reproduces the time-order comparison and checks saved residuals. For a fresh orbit fit, use [the full procedure](REPLAY.md#reproduce).
 
 ## Status and credit
 
@@ -62,29 +53,11 @@ The [independent fit files and artificial-source tests](REVIEW.md) include estim
 
 ## Folders
 
-| Folder | Contents |
-|---|---|
-| [orbit/](orbit/README.md) | The 15-position primary fit, distance scan and withheld-night tests |
-| [photometry/](photometry/README.md) | The 16 March detection: forecast, image scores, controls and ordering test |
-| [centroids/](centroids/README.md) | 16 March and 22 March centroid measurements |
-| [extension/](extension/README.md) | The four extra positions, the 19-position fit and the 22 March search |
-| [daily/](daily/README.md) | Diurnal parallax constraint on distance |
-| [direction/](direction/README.md) | Prograde and retrograde solutions, and the 29 March search |
-| [contrast/](contrast/README.md) | The two extra 20 March visits |
-| [identity/](identity/README.md) | MPC records, known-object screens, credits and the earlier-linkage search |
+[Guide to all eight analysis folders](REPLAY.md#folders) · [Timeline](TIMELINE.md)
 
 ## Reproduce
 
-From the repository root, with Python 3.13. The first two commands need only the standard library.
-
-```sh
-python photometry/replay.py
-python verify.py
-python -m pip install -r requirements.txt
-python orbit/fit.py
-```
-
-To remeasure from the images, [request the Subaru cutouts](photometry/README.md#replay-from-the-images). Please report discrepancies or earlier identifications as GitHub issues, citing exposure IDs.
+[Refit the positions or remeasure the images](REPLAY.md#reproduce).
 
 ## Credit and reuse
 
